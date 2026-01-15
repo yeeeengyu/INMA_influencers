@@ -21,6 +21,9 @@ from datetime import datetime
 from email.mime.text import MIMEText
 from typing import Any, Dict, List, Optional, Tuple
 
+from dotenv import load_dotenv
+load_dotenv()
+
 from openai import OpenAI
 
 from googleapiclient.discovery import build
@@ -41,8 +44,9 @@ CREDS_FILE = "credentials.json"
 
 CTX_FILE = "campaign_ctx.json"
 HANDOFF_FILE = "handoff_queue.jsonl"
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 
-client = OpenAI(api_key = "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")
+client = OpenAI(api_key = OPENAI_API_KEY)
 
 
 # ----------------------------
