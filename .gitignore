@@ -2,3 +2,4 @@
 credentials.json
 token_atm.py
 __pycache__/
+.venv
