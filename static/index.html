@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>INMA Outreach</title>
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --muted:#64748b;
+      --text:#0f172a;
+      --border:rgba(15,23,42,0.12);
+      --shadow:0 12px 30px rgba(15,23,42,0.08);
+      --radius:16px;
+
+      --brandA:#7c3aed;
+      --brandB:#06b6d4;
+
+      --ok:#16a34a;
+      --warn:#d97706;
+      --bad:#dc2626;
+
+      --chip:#f1f5f9;
+      --chipText:#334155;
+
+      --focus:rgba(6,182,212,0.18);
+      --input:rgba(15,23,42,0.04);
+      --input2:rgba(15,23,42,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Apple SD Gothic Neo", "Noto Sans KR";
+      color:var(--text);
+      background:
+        radial-gradient(1000px 600px at 15% -10%, rgba(124,58,237,0.14), transparent 55%),
+        radial-gradient(900px 580px at 110% 8%, rgba(6,182,212,0.10), transparent 55%),
+        var(--bg);
+    }
+
+    .wrap{max-width:1240px;margin:0 auto;padding:16px}
+    .topbar{
+      position:sticky;top:10px;z-index:30;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:12px 14px;border:1px solid var(--border);border-radius:18px;
+      background:rgba(255,255,255,0.82);backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+    }
+    .brand{display:flex;align-items:center;gap:12px;min-width:260px}
+    .logo{
+      width:38px;height:38px;border-radius:14px;
+      background:linear-gradient(135deg, rgba(124,58,237,0.95), rgba(6,182,212,0.92));
+      box-shadow:0 12px 22px rgba(124,58,237,0.18);
+      position:relative;overflow:hidden;
+    }
+    .logo:after{
+      content:"";position:absolute;inset:-40%;
+      background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.45), transparent 55%);
+      transform: rotate(20deg);
+    }
+    .brandTxt{display:flex;flex-direction:column;gap:2px}
+    .brandTxt b{font-size:14px;letter-spacing:.2px}
+    .brandTxt span{font-size:12px;color:var(--muted)}
+    .topActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:7px 10px;border-radius:999px;border:1px solid var(--border);
+      background:#fff; color:var(--muted); font-size:12px;
+    }
+    .dot{width:8px;height:8px;border-radius:999px;background:var(--ok)}
+    .dot.bad{background:var(--bad)}
+
+    .btn{
+      border:1px solid var(--border);
+      background:#fff;color:var(--text);
+      padding:9px 12px;border-radius:12px;
+      font-size:12.5px;cursor:pointer;
+      transition:120ms ease;
+      box-shadow: 0 6px 14px rgba(15,23,42,0.05);
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn:active{transform:translateY(0)}
+    .btn.primary{
+      border-color: rgba(6,182,212,0.35);
+      background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(6,182,212,0.10));
+    }
+    .btn.danger{
+      border-color: rgba(220,38,38,0.28);
+      background: rgba(220,38,38,0.06);
+    }
+    .btn.ghost{background:transparent; box-shadow:none}
+
+    .grid{display:grid;grid-template-columns: 380px 1fr;gap:14px;margin-top:14px}
+    @media(max-width: 980px){.grid{grid-template-columns:1fr}}
+
+    .card{
+      border:1px solid var(--border);
+      background:rgba(255,255,255,0.9);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      padding:14px;
+    }
+    .card h2{margin:0 0 8px;font-size:14px;letter-spacing:.2px}
+    .sub{font-size:12px;color:var(--muted);line-height:1.45;margin:0 0 10px}
+
+    label{display:flex;justify-content:space-between;align-items:center;margin:10px 0 6px;font-size:12px;color:var(--muted)}
+    label .hint{font-size:11px;color:rgba(100,116,139,0.8)}
+    input, textarea, select{
+      width:100%; border:1px solid var(--border);
+      background:var(--input); color:var(--text);
+      border-radius:12px; padding:10px 11px; outline:none;
+      font-size:13px; transition:120ms ease;
+    }
+    textarea{min-height:110px; resize:vertical; line-height:1.45}
+    input:focus, textarea:focus, select:focus{
+      background:var(--input2);
+      border-color: rgba(6,182,212,0.45);
+      box-shadow: 0 0 0 4px var(--focus);
+    }
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+    @media(max-width:980px){.row2,.row3{grid-template-columns:1fr}}
+
+    .divider{height:1px;background:rgba(15,23,42,0.10);margin:12px 0}
+
+    .tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .tab{
+      padding:8px 10px;border-radius:999px;border:1px solid var(--border);
+      background:#fff;color:var(--muted);font-size:12px;cursor:pointer;
+    }
+    .tab.active{
+      color:var(--text);
+      border-color: rgba(6,182,212,0.35);
+      background: linear-gradient(135deg, rgba(124,58,237,0.10), rgba(6,182,212,0.08));
+    }
+
+    .preview{
+      border:1px solid rgba(15,23,42,0.12);
+      background:#fff;border-radius:14px;padding:12px;
+      font-size:12.5px;line-height:1.55;color:rgba(15,23,42,0.86);
+      white-space:pre-wrap;
+    }
+
+    details{
+      border:1px solid rgba(15,23,42,0.12);
+      background:#fff;border-radius:14px;padding:10px 12px;
+    }
+    details summary{cursor:pointer;font-size:12px;color:var(--muted)}
+    pre{
+      margin:10px 0 0; padding:12px;
+      background: #f8fafc;
+      border:1px solid rgba(15,23,42,0.10);
+      border-radius:12px;
+      overflow:auto;
+      max-height:360px;
+      font-size:12px;
+      line-height:1.55;
+    }
+
+    .kpi{display:grid;grid-template-columns: repeat(3,1fr);gap:10px}
+    @media(max-width:980px){.kpi{grid-template-columns:1fr}}
+    .kpiItem{border:1px solid var(--border); background:#fff; border-radius:14px; padding:10px 11px}
+    .kpiItem b{display:block;font-size:16px}
+    .kpiItem span{font-size:12px;color:var(--muted)}
+
+    .list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+    .mail{border:1px solid var(--border); background:#fff; border-radius:14px; padding:12px}
+    .mailTop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+    .mailTitle{display:flex;flex-direction:column;gap:4px}
+    .mailTitle b{font-size:13px}
+    .mailTitle span{font-size:12px;color:var(--muted)}
+    .mailBody{margin-top:10px;font-size:12.5px;color:rgba(15,23,42,0.82);line-height:1.5; white-space:pre-wrap}
+
+    .toast{
+      position:fixed;right:16px;bottom:16px;
+      width:min(420px, calc(100% - 32px));
+      border-radius:16px;
+      background:#fff;border:1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding:12px;
+      display:none;
+      z-index:60;
+    }
+    .toast b{display:block;font-size:13px;margin-bottom:4px}
+    .toast p{margin:0;font-size:12px;color:var(--muted);line-height:1.4}
+    .toastRow{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+    .toastClose{border:1px solid var(--border);background:#fff;border-radius:10px;padding:6px 10px;cursor:pointer}
+    .opsBar{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      margin-top:10px;padding:10px 12px;border:1px solid var(--border);
+      border-radius:14px;background:#fff;
+    }
+    .opsBarLeft{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .small{font-size:12px;color:var(--muted)}
+    .switch{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:7px 10px;border-radius:999px;border:1px solid var(--border);
+      background:var(--chip);color:var(--chipText);font-size:12px;cursor:pointer;
+    }
+    .switch input{width:auto}
+    .debugBox{display:none;margin-top:10px}
+    .debugBox.on{display:block}
+
+  </style>
+</head>
+
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo"></div>
+      <div class="brandTxt">
+        <b>INMA Outreach</b>
+        <span>캠페인 운영 · 발송 · 답장 자동 초안</span>
+      </div>
+    </div>
+
+    <div class="topActions">
+      <span class="pill" id="modePill"><span class="dot" id="modeDot"></span><span id="modeText">안전 모드 (초안만)</span></span>
+      <button class="btn ghost" onclick="openDocs()">Swagger</button>
+      <button class="btn" onclick="pingHealth()">연결 확인</button>
+      <button class="btn primary" onclick="savePreset()">캠페인 저장</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- Left: 사용자 친화 캠페인 입력 -->
+    <section class="card">
+      <h2>캠페인 설정</h2>
+      <p class="sub">JSON 대신 “사람이 입력하는 폼”으로 받고, 내부에서 ctx/query를 자동 생성합니다.</p>
+
+      <label>API Base <span class="hint">자동(같은 주소)</span></label>
+      <input id="apiBase"/>
+
+      <div class="row2">
+        <div>
+          <label>브랜드명</label>
+          <input id="brand" placeholder="예: 락토핏"/>
+        </div>
+        <div>
+          <label>캠페인명</label>
+          <input id="campaign" placeholder="예: 2월 인스타 릴스 캠페인"/>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h2>답장 조회 조건</h2>
+      <p class="sub">사용자는 조건만 고르고, Gmail query는 자동 생성됩니다.</p>
+
+      <div class="row3">
+        <div>
+          <label>최근 N일</label>
+          <input id="lookbackDays" type="number" value="14"/>
+        </div>
+        <div>
+          <label>안 읽음만</label>
+          <select id="unreadOnly">
+            <option value="true" selected>예</option>
+            <option value="false">아니오</option>
+          </select>
+        </div>
+        <div>
+          <label>제목 포함</label>
+          <input id="subjectContains" value='[INMA-'/>
+        </div>
+      </div>
+
+      <label>자동 생성된 Gmail query <span class="hint">필요 시 고급에서 수정</span></label>
+      <input id="autoQuery" readonly />
+
+      <div class="row3">
+        <div>
+          <label>모드</label>
+          <select id="dryRun" onchange="renderMode()">
+            <option value="true" selected>안전(초안만)</option>
+            <option value="false">실행(메일 전송)</option>
+          </select>
+        </div>
+        <div>
+          <label>처리 후 읽음</label>
+          <select id="markRead">
+            <option value="false">아니오</option>
+            <option value="true" selected>예</option>
+          </select>
+        </div>
+        <div>
+          <label>최대 처리</label>
+          <input id="maxResults" type="number" value="5"/>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h2>캠페인 브리프</h2>
+      <p class="sub">답장 자동 초안이 “사실 기반”으로 말하기 위한 정보들입니다.</p>
+
+      <label>협업 산출물(Deliverables)</label>
+      <input id="deliverables" placeholder="예: 릴스 1(15~30초) + 스토리 2"/>
+
+      <div class="row2">
+        <div>
+          <label>예산(최소)</label>
+          <input id="budgetMin" placeholder="예: 50만원"/>
+        </div>
+        <div>
+          <label>예산(최대)</label>
+          <input id="budgetMax" placeholder="예: 80만원"/>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div>
+          <label>업로드 기한</label>
+          <input id="uploadWindow" placeholder="예: 제품 수령 후 7일 이내(협의 가능)"/>
+        </div>
+        <div>
+          <label>지급 조건</label>
+          <input id="paymentTerms" placeholder="예: 업로드 완료 후 7일 이내 계좌이체"/>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div>
+          <label>배송/반품</label>
+          <input id="shipping" placeholder="예: 택배 발송, 반품 불필요"/>
+        </div>
+        <div>
+          <label>2차 활용 권리</label>
+          <input id="usageRights" placeholder="예: 브랜드 채널 2차 활용 가능(광고 집행은 별도)"/>
+        </div>
+      </div>
+
+      <label>필수 해시태그 <span class="hint">쉼표로 구분</span></label>
+      <input id="mustTags" placeholder="예: #협찬, #광고"/>
+
+      <label>주의/금지 사항 <span class="hint">선택</span></label>
+      <textarea id="constraints" placeholder="예: 건강 기능성 효능 단정 표현 금지 등"></textarea>
+
+      <details style="margin-top:12px;">
+        <summary>고급 설정 (원하는 사람만)</summary>
+
+        <div class="row3">
+          <div>
+            <label>RAG top_k</label>
+            <input id="ragTopK" type="number" value="6"/>
+          </div>
+          <div>
+            <label>RAG min_score</label>
+            <input id="ragMinScore" type="number" step="0.01" value="0.75"/>
+          </div>
+          <div>
+            <label>답장 제목 Prefix</label>
+            <input id="subjectPrefix" value="Re: "/>
+          </div>
+        </div>
+
+        <label>ctx 미리보기(JSON) <span class="hint">전송 전에 확인용</span></label>
+        <pre id="ctxPreview">{}</pre>
+
+        <label>query 직접 수정(선택)</label>
+        <input id="manualQuery" placeholder="비워두면 자동 query 사용"/>
+
+        <div class="row2">
+          <button class="btn" onclick="refreshDerived()">ctx/query 갱신</button>
+          <button class="btn danger" onclick="setLive()">실행 모드로 전환</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- Right: Operations -->
+    <section class="card">
+      <h2>운영</h2>
+      <p class="sub">실제 사용 흐름: 발송 → 답장 확인 → 초안 생성(또는 전송) 입니다.</p>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="sendOne">단일 발송</button>
+        <button class="tab" data-tab="sendBulk">일괄 발송</button>
+        <button class="tab" data-tab="inbox">인박스</button>
+        <button class="tab" data-tab="autoReply">답장 처리</button>
+      </div>
+      <div class="opsBar">
+      <div class="opsBarLeft">
+        <span class="small" id="opsSummary">대기 중</span>
+        <button class="btn" onclick="copyLast()">원본 복사</button>
+      </div>
+
+      <label class="switch">
+        <input type="checkbox" id="advancedToggle" />
+        고급(원본 보기)
+      </label>
+    </div>
+
+    <div class="debugBox" id="debugBox">
+      <details>
+        <summary>최근 요청/응답(JSON)</summary>
+        <pre id="debugOut">{}</pre>
+      </details>
+    </div>
+
+
+      <!-- Pane: send one -->
+      <div id="pane-sendOne" style="margin-top:10px;">
+        <div class="row2">
+          <div>
+            <label>받는 사람</label>
+            <input id="to" placeholder="example@gmail.com"/>
+          </div>
+          <div>
+            <label>테스트 수신(내 메일)</label>
+            <input id="testTo" placeholder="선택"/>
+          </div>
+        </div>
+
+        <label style="margin-top:10px;">메일 제목</label>
+        <input id="subject" placeholder="예: INMA 협업 제안드립니다"/>
+
+        <label>태그(선택) <span class="hint">예: [INMA-001]</span></label>
+        <input id="tag" placeholder="[INMA-001]"/>
+
+        <label>메일 본문</label>
+        <textarea id="body" placeholder="안녕하세요. INMA입니다..."></textarea>
+
+        <div class="row2" style="margin-top:10px;">
+          <button class="btn" onclick="fillEmailExample()">예시 채우기</button>
+          <button class="btn primary" onclick="refreshPreview()">미리보기 갱신</button>
+        </div>
+
+        <label style="margin-top:12px;">미리보기</label>
+        <div class="preview" id="preview"></div>
+
+        <div class="row2" style="margin-top:10px;">
+          <button class="btn" onclick="sendTest()">테스트 발송</button>
+          <button class="btn primary" onclick="sendOne()">단일 발송</button>
+        </div>
+      </div>
+
+      <!-- Pane: send bulk -->
+      <div id="pane-sendBulk" style="display:none;margin-top:10px;">
+        <div class="row3">
+          <div>
+            <label>limit</label>
+            <input id="bulkLimit" type="number" value="50"/>
+          </div>
+          <div>
+            <label>min_inma_score</label>
+            <input id="bulkMinScore" type="number" placeholder="예: 500"/>
+          </div>
+          <div>
+            <label>delay_ms</label>
+            <input id="bulkDelay" type="number" value="250"/>
+          </div>
+        </div>
+
+        <div class="row3">
+          <div>
+            <label>tag_prefix</label>
+            <input id="tagPrefix" value="INMA"/>
+          </div>
+          <div>
+            <label>start_index</label>
+            <input id="startIndex" type="number" value="1"/>
+          </div>
+          <div>
+            <label>max_fail</label>
+            <input id="maxFail" type="number" value="20"/>
+          </div>
+        </div>
+
+        <div class="row2" style="margin-top:10px;">
+          <button class="btn" onclick="bulkDryRun()">일괄 발송 미리보기(드라이런)</button>
+          <button class="btn danger" onclick="bulkSend()">일괄 발송 실행</button>
+        </div>
+
+        <details style="margin-top:12px;">
+          <summary>마지막 일괄 발송 결과</summary>
+          <pre id="bulkOut">{}</pre>
+        </details>
+      </div>
+
+      <!-- Pane: inbox -->
+      <div id="pane-inbox" style="display:none;margin-top:10px;">
+        <div class="kpi">
+          <div class="kpiItem"><b id="kpiUnread">-</b><span>이번 조회에서 잡힌 메시지</span></div>
+          <div class="kpiItem"><b id="kpiProcessed">-</b><span>처리됨(자동화)</span></div>
+          <div class="kpiItem"><b id="kpiHandoff">-</b><span>핸드오프 필요</span></div>
+        </div>
+
+        <div class="row2" style="margin-top:10px;">
+          <button class="btn" onclick="pollInbox()">답장 가져오기</button>
+          <button class="btn primary" onclick="pollRelaxed()">조건 완화(테스트)</button>
+        </div>
+
+        <div class="list" id="inboxList"></div>
+
+        <details style="margin-top:12px;">
+          <summary>원본 응답(JSON)</summary>
+          <pre id="pollOut">{}</pre>
+        </details>
+      </div>
+
+      <!-- Pane: auto reply -->
+      <div id="pane-autoReply" style="display:none;margin-top:10px;">
+        <p class="sub">안전 모드면 초안만 생성합니다. 실행 모드면 실제 답장을 전송합니다.</p>
+
+        <div class="row2">
+          <button class="btn" onclick="generateDrafts()">초안 생성/갱신</button>
+          <button class="btn danger" onclick="runAutoReply()">답장 전송 실행</button>
+        </div>
+
+        <div class="list" id="draftList"></div>
+
+        <details style="margin-top:12px;">
+          <summary>원본 응답(JSON)</summary>
+          <pre id="replyOut">{}</pre>
+        </details>
+      </div>
+
+    </section>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <b id="toastTitle">알림</b>
+  <p id="toastMsg"></p>
+  <div class="toastRow">
+    <span style="font-size:11px;color:var(--muted)">INMA Outreach</span>
+    <button class="toastClose" onclick="hideToast()">닫기</button>
+  </div>
+</div>
+
+<script>
+  // ---------- Tabs ----------
+  const tabs = document.querySelectorAll(".tab");
+  const panes = {
+    sendOne: document.getElementById("pane-sendOne"),
+    sendBulk: document.getElementById("pane-sendBulk"),
+    inbox: document.getElementById("pane-inbox"),
+    autoReply: document.getElementById("pane-autoReply"),
+  };
+  tabs.forEach(t => t.addEventListener("click", () => {
+    tabs.forEach(x => x.classList.remove("active"));
+    t.classList.add("active");
+    Object.values(panes).forEach(p => p.style.display = "none");
+    panes[t.dataset.tab].style.display = "block";
+  }));
+
+  // ---------- Toast ----------
+  let toastTimer=null;
+  function toast(title, msg){
+    document.getElementById("toastTitle").textContent = title;
+    document.getElementById("toastMsg").textContent = msg;
+    const el = document.getElementById("toast");
+    el.style.display="block";
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>hideToast(), 3500);
+  }
+  function hideToast(){ document.getElementById("toast").style.display="none"; }
+
+  // ---------- Base ----------
+  document.getElementById("apiBase").value = window.location.origin;
+  function base(){ return document.getElementById("apiBase").value.replace(/\/+$/, ""); }
+  function openDocs(){ window.open(base()+"/docs", "_blank"); }
+
+  async function postJson(path, payload){
+    const res = await fetch(base() + path, {
+      method:"POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify(payload),
+    });
+    const text = await res.text();
+    let data;
+    try{ data = JSON.parse(text); } catch { data = { raw: text }; }
+    if(!res.ok){
+      console.error("HTTP error", res.status, data);
+      toast("요청 실패", `HTTP ${res.status}`);
+      throw new Error(`HTTP ${res.status}`);
+    }
+    return data;
+  }
+
+  async function pingHealth(){
+    try{
+      const res = await fetch(base() + "/health");
+      const data = await res.json();
+      toast("연결 OK", JSON.stringify(data));
+    }catch(e){
+      toast("연결 실패", "서버(uvicorn)가 실행 중인지 확인해주세요.");
+    }
+  }
+
+  // ---------- Mode ----------
+  function renderMode(){
+    const dry = document.getElementById("dryRun").value === "true";
+    const dot = document.getElementById("modeDot");
+    const text = document.getElementById("modeText");
+    if(dry){ dot.classList.remove("bad"); text.textContent = "안전 모드 (초안만)"; }
+    else{ dot.classList.add("bad"); text.textContent = "실행 모드 (메일 전송)"; }
+  }
+  function setLive(){
+    document.getElementById("dryRun").value = "false";
+    renderMode();
+    toast("주의", "실행 모드입니다. 실제로 메일이 전송될 수 있습니다.");
+  }
+
+  // ---------- Derived: query / ctx ----------
+  function buildAutoQuery(){
+    const days = Number(document.getElementById("lookbackDays").value || 14);
+    const unreadOnly = document.getElementById("unreadOnly").value === "true";
+    const subj = (document.getElementById("subjectContains").value || "").trim();
+
+    let q = `newer_than:${days}d in:anywhere`;
+    if(unreadOnly) q += ` is:unread`;
+    if(subj) q += ` subject:"${subj}"`;
+    q += ` -from:me`;
+    return q;
+  }
+
+  function buildCtx(){
+    const tags = (document.getElementById("mustTags").value || "")
+      .split(",")
+      .map(s => s.trim())
+      .filter(Boolean);
+
+    const ctx = {
+      deliverables: (document.getElementById("deliverables").value || "").trim() || undefined,
+      budget_range: compactBudget(),
+      upload_window: (document.getElementById("uploadWindow").value || "").trim() || undefined,
+      payment: (document.getElementById("paymentTerms").value || "").trim() || undefined,
+      shipping: (document.getElementById("shipping").value || "").trim() || undefined,
+      usage_rights: (document.getElementById("usageRights").value || "").trim() || undefined,
+      must_tags: tags.length ? tags.join(" ") : undefined,
+      constraints: (document.getElementById("constraints").value || "").trim() || undefined,
+    };
+
+    // undefined 제거
+    Object.keys(ctx).forEach(k => ctx[k] === undefined && delete ctx[k]);
+    return ctx;
+  }
+
+  function compactBudget(){
+    const min = (document.getElementById("budgetMin").value || "").trim();
+    const max = (document.getElementById("budgetMax").value || "").trim();
+    if(!min && !max) return undefined;
+    if(min && max) return `${min} ~ ${max}`;
+    return min || max;
+  }
+
+  function refreshDerived(){
+    const auto = buildAutoQuery();
+    document.getElementById("autoQuery").value = auto;
+
+    const ctx = buildCtx();
+    document.getElementById("ctxPreview").textContent = JSON.stringify(ctx, null, 2);
+
+    toast("갱신됨", "자동 query/ctx를 갱신했습니다.");
+  }
+
+  // 자동 갱신(입력 바뀌면)
+  ["lookbackDays","unreadOnly","subjectContains","deliverables","budgetMin","budgetMax","uploadWindow","paymentTerms","shipping","usageRights","mustTags","constraints"]
+    .forEach(id => document.getElementById(id).addEventListener("input", () => {
+      document.getElementById("autoQuery").value = buildAutoQuery();
+      document.getElementById("ctxPreview").textContent = JSON.stringify(buildCtx(), null, 2);
+    }));
+
+  // ---------- Campaign collector ----------
+  function effectiveQuery(){
+    const manual = (document.getElementById("manualQuery").value || "").trim();
+    return manual ? manual : buildAutoQuery();
+  }
+
+  function collectCampaign(){
+    const brand = (document.getElementById("brand").value || "").trim() || "";
+    const campaign = (document.getElementById("campaign").value || "").trim() || "";
+    const query = effectiveQuery();
+
+    return {
+      brand,
+      campaign,
+      query,
+      dry_run: document.getElementById("dryRun").value === "true",
+      mark_read: document.getElementById("markRead").value === "true",
+      max_results: Number(document.getElementById("maxResults").value || 5),
+      ctx: buildCtx(),
+      subject_prefix: (document.getElementById("subjectPrefix").value || "Re: "),
+      rag_top_k: Number(document.getElementById("ragTopK").value || 6),
+      rag_min_score: Number(document.getElementById("ragMinScore").value || 0.75),
+    };
+  }
+
+  // ---------- Preset ----------
+  function savePreset(){
+    const preset = {
+      brand: document.getElementById("brand").value,
+      campaign: document.getElementById("campaign").value,
+      lookbackDays: document.getElementById("lookbackDays").value,
+      unreadOnly: document.getElementById("unreadOnly").value,
+      subjectContains: document.getElementById("subjectContains").value,
+      dryRun: document.getElementById("dryRun").value,
+      markRead: document.getElementById("markRead").value,
+      maxResults: document.getElementById("maxResults").value,
+      deliverables: document.getElementById("deliverables").value,
+      budgetMin: document.getElementById("budgetMin").value,
+      budgetMax: document.getElementById("budgetMax").value,
+      uploadWindow: document.getElementById("uploadWindow").value,
+      paymentTerms: document.getElementById("paymentTerms").value,
+      shipping: document.getElementById("shipping").value,
+      usageRights: document.getElementById("usageRights").value,
+      mustTags: document.getElementById("mustTags").value,
+      constraints: document.getElementById("constraints").value,
+      ragTopK: document.getElementById("ragTopK").value,
+      ragMinScore: document.getElementById("ragMinScore").value,
+      subjectPrefix: document.getElementById("subjectPrefix").value,
+      manualQuery: document.getElementById("manualQuery").value,
+    };
+    localStorage.setItem("inma_campaign_preset", JSON.stringify(preset));
+    toast("저장됨", "캠페인 설정을 저장했습니다.");
+  }
+
+  // ---------- Email preview / examples ----------
+  function refreshPreview(){
+    const subject = (document.getElementById("subject").value || "").trim();
+    const tag = (document.getElementById("tag").value || "").trim();
+    const body = document.getElementById("body").value || "";
+    const finalSubject = tag ? `${subject} ${tag}` : subject;
+
+    document.getElementById("preview").textContent =
+`제목: ${finalSubject}
+
+${body}`;
+  }
+
+  function fillEmailExample(){
+    document.getElementById("subject").value = "INMA 협업 제안드립니다";
+    document.getElementById("tag").value = "[INMA-001]";
+    document.getElementById("body").value =
+`안녕하세요. INMA입니다.
+
+브랜드 제품 협찬 캠페인으로 ${document.getElementById("deliverables").value || "릴스 1 + 스토리 2"} 형태의 협업을 제안드립니다.
+가능하시면 진행 가능 여부와 희망 단가/일정을 회신 부탁드립니다.
+
+감사합니다.`;
+    refreshPreview();
+  }
+
+  // ---------- /send ----------
+  async function sendOne(){
+    const to = (document.getElementById("to").value || "").trim();
+    if(!to){ toast("입력 필요", "받는 사람 이메일을 입력해주세요."); return; }
+
+    const subject = (document.getElementById("subject").value || "").trim();
+    const tag = (document.getElementById("tag").value || "").trim();
+    const body = document.getElementById("body").value || "";
+
+    const payload = { to, subject, body };
+    if(tag) payload.tag = tag;
+
+    await postJson("/send", payload);
+    toast("발송 완료", "단일 메일을 전송했습니다.");
+  }
+
+  async function sendTest(){
+    const testTo = (document.getElementById("testTo").value || "").trim();
+    if(!testTo){ toast("입력 필요", "테스트 수신 이메일을 입력해주세요."); return; }
+
+    const subject = "[TEST] " + ((document.getElementById("subject").value || "").trim() || "INMA 테스트");
+    const tag = (document.getElementById("tag").value || "").trim();
+    const body = document.getElementById("body").value || "";
+
+    const payload = { to: testTo, subject, body };
+    if(tag) payload.tag = tag;
+
+    await postJson("/send", payload);
+    toast("테스트 발송", "테스트 메일을 전송했습니다.");
+  }
+
+  // ---------- /send/influencers ----------
+  function bulkPayload(dry){
+    const subject = (document.getElementById("subject").value || "").trim();
+    const body = document.getElementById("body").value || "";
+
+    const payload = {
+      subject,
+      body,
+      tag_prefix: (document.getElementById("tagPrefix").value || "INMA").trim(),
+      start_index: Number(document.getElementById("startIndex").value || 1),
+      limit: Number(document.getElementById("bulkLimit").value || 50),
+      dry_run: dry,
+      delay_ms: Number(document.getElementById("bulkDelay").value || 250),
+      max_fail: Number(document.getElementById("maxFail").value || 20),
+      sort_by_score_desc: true
+    };
+    const minScore = (document.getElementById("bulkMinScore").value || "").trim();
+    if(minScore) payload.min_inma_score = Number(minScore);
+    return payload;
+  }
+
+  async function bulkDryRun(){
+    const data = await postJson("/send/influencers", bulkPayload(true));
+    document.getElementById("bulkOut").textContent = JSON.stringify(data, null, 2);
+    toast("미리보기 완료", "대상/태그가 정상인지 확인하세요.");
+  }
+
+  async function bulkSend(){
+    if(document.getElementById("dryRun").value === "true"){
+      toast("안전 모드", "현재 안전 모드입니다. 실행하려면 모드를 전환하세요.");
+      return;
+    }
+    const data = await postJson("/send/influencers", bulkPayload(false));
+    document.getElementById("bulkOut").textContent = JSON.stringify(data, null, 2);
+    toast("일괄 발송 완료", "여러 명에게 발송했습니다.");
+  }
+
+  // ---------- /poll ----------
+  function normalizePollMessages(data){
+    if(data && Array.isArray(data.messages)) return data.messages.map(m => ({
+      id: m.id || m.message_id || "",
+      threadId: m.threadId || m.thread_id || "",
+      from: m.from || m.sender || "",
+      subject: m.subject || "",
+      snippet: m.snippet || "",
+      body: m.body || m.text || ""
+    }));
+    if(data && Array.isArray(data.details)) return data.details.map(m => ({
+      id: m.id || "",
+      threadId: m.threadId || "",
+      from: m.from || "",
+      subject: m.subject || "",
+      snippet: m.snippet || "",
+      body: m.body || ""
+    }));
+    return [];
+  }
+
+  function escapeHtml(s){
+    return String(s ?? "")
+      .replaceAll("&","&amp;")
+      .replaceAll("<","&lt;")
+      .replaceAll(">","&gt;")
+      .replaceAll('"',"&quot;")
+      .replaceAll("'","&#039;");
+  }
+
+  function renderInbox(msgs){
+    const root = document.getElementById("inboxList");
+    root.innerHTML = "";
+    if(!msgs.length){
+      root.innerHTML = `<div class="mail"><div class="mailTitle"><b>답장이 없습니다</b><span>조건에 걸리는 메일이 0건입니다.</span></div></div>`;
+      return;
+    }
+    for(const m of msgs){
+      const bodyText = (m.body || m.snippet || "").toString();
+      const el = document.createElement("div");
+      el.className = "mail";
+      el.innerHTML = `
+        <div class="mailTop">
+          <div class="mailTitle">
+            <b>${escapeHtml(m.subject || "(제목 없음)")}</b>
+            <span>${escapeHtml(m.from || "")}</span>
+          </div>
+        </div>
+        <div class="mailBody">${escapeHtml(bodyText.slice(0, 420))}${bodyText.length>420 ? "…" : ""}</div>
+      `;
+      root.appendChild(el);
+    }
+  }
+
+  async function pollInbox(){
+    const c = collectCampaign();
+    const payload = {
+      query: c.query,
+      max_results: 10,
+      mark_read: c.mark_read
+    };
+    const data = await postJson("/poll", payload);
+    document.getElementById("pollOut").textContent = JSON.stringify(data, null, 2);
+
+    const msgs = normalizePollMessages(data);
+    document.getElementById("kpiUnread").textContent = msgs.length;
+    document.getElementById("kpiProcessed").textContent = "-";
+    document.getElementById("kpiHandoff").textContent = "-";
+    renderInbox(msgs);
+
+    toast("인박스 갱신", `${msgs.length}건을 불러왔습니다.`);
+  }
+
+  async function pollRelaxed(){
+    // unread 조건만 임시 제거
+    const q = buildAutoQuery().replace(" is:unread", "");
+    const payload = { query: q, max_results: 10, mark_read: false };
+    const data = await postJson("/poll", payload);
+    document.getElementById("pollOut").textContent = JSON.stringify(data, null, 2);
+
+    const msgs = normalizePollMessages(data);
+    document.getElementById("kpiUnread").textContent = msgs.length;
+    renderInbox(msgs);
+
+    toast("테스트 조회", `${msgs.length}건(조건 완화)`);
+  }
+
+  // ---------- /poll_and_reply ----------
+  async function generateDrafts(){
+    const c = collectCampaign();
+    const payload = {
+      query: c.query,
+      max_results: c.max_results,
+      mark_read: c.mark_read,
+      dry_run: true,                 // 초안만
+      brand: c.brand,
+      campaign: c.campaign,
+      ctx: c.ctx,
+      subject_prefix: c.subject_prefix,
+      rag_top_k: c.rag_top_k,
+      rag_min_score: c.rag_min_score
+    };
+    const data = await postJson("/poll_and_reply", payload);
+    document.getElementById("replyOut").textContent = JSON.stringify(data, null, 2);
+
+    document.getElementById("kpiProcessed").textContent = data.processed ?? "-";
+    document.getElementById("kpiHandoff").textContent = data.handed_off ?? "-";
+    renderDrafts(data);
+
+    toast("초안 생성", "초안(드라이런) 결과를 갱신했습니다.");
+  }
+
+  async function runAutoReply(){
+    if(document.getElementById("dryRun").value === "true"){
+      toast("안전 모드", "현재 안전 모드입니다. 실행하려면 모드를 전환하세요.");
+      return;
+    }
+    const c = collectCampaign();
+    const payload = {
+      query: c.query,
+      max_results: c.max_results,
+      mark_read: c.mark_read,
+      dry_run: false,                // 실제 전송
+      brand: c.brand,
+      campaign: c.campaign,
+      ctx: c.ctx,
+      subject_prefix: c.subject_prefix,
+      rag_top_k: c.rag_top_k,
+      rag_min_score: c.rag_min_score
+    };
+    const data = await postJson("/poll_and_reply", payload);
+    document.getElementById("replyOut").textContent = JSON.stringify(data, null, 2);
+
+    document.getElementById("kpiProcessed").textContent = data.processed ?? "-";
+    document.getElementById("kpiHandoff").textContent = data.handed_off ?? "-";
+    renderDrafts(data);
+
+    toast("답장 처리", "자동 답장 처리를 실행했습니다.");
+  }
+
+  function renderDrafts(data){
+    const root = document.getElementById("draftList");
+    root.innerHTML = "";
+
+    const details = Array.isArray(data.details) ? data.details : [];
+    if(!details.length){
+      root.innerHTML = `<div class="mail"><div class="mailTitle"><b>처리할 답장이 없습니다</b><span>조건에 걸리는 답장이 0건입니다.</span></div></div>`;
+      return;
+    }
+
+    for(const d of details){
+      const subject = d.subject || d.original_subject || "(제목 없음)";
+      const from = d.from || d.sender || "";
+      const draft = d.reply_body || d.draft || d.reply || d.generated || "";
+      const reason = d.reason ? `\n\n[핸드오프 사유] ${d.reason}` : "";
+
+      const el = document.createElement("div");
+      el.className = "mail";
+      el.innerHTML = `
+        <div class="mailTop">
+          <div class="mailTitle">
+            <b>${escapeHtml(subject)}</b>
+            <span>${escapeHtml(from)}</span>
+          </div>
+        </div>
+        <div class="mailBody">${escapeHtml(String(draft || "").slice(0, 650))}${String(draft||"").length>650 ? "…" : ""}${escapeHtml(reason)}</div>
+      `;
+      root.appendChild(el);
+    }
+  }
+
+  // ---------- Bootstrap ----------
+  renderMode();
+  refreshDerived();
+  fillEmailExample();
+  // ====== 운영용: 원본 숨기고 요약만 보여주기 ======
+  window.__lastIO = null;
+
+  function setOpsSummary(text){
+    const el = document.getElementById("opsSummary");
+    if(el) el.textContent = text;
+  }
+
+  function copyLast(){
+    if(!window.__lastIO){
+      toast("복사 실패", "최근 요청/응답이 없습니다.");
+      return;
+    }
+    const txt = JSON.stringify(window.__lastIO, null, 2);
+    navigator.clipboard.writeText(txt)
+      .then(()=>toast("복사됨", "최근 원본(JSON)을 클립보드에 복사했습니다."))
+      .catch(()=>toast("복사 실패", "브라우저 권한 때문에 실패했습니다."));
+  }
+
+  (function initAdvancedToggle(){
+    const t = document.getElementById("advancedToggle");
+    const box = document.getElementById("debugBox");
+    if(!t || !box) return;
+    t.addEventListener("change", () => {
+      box.classList.toggle("on", t.checked);
+    });
+  })();
+
+</script>
+</body>
+</html>
